@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plataforma de aulas: cursos, materiais, atividades e datas importantes">
+    <meta name="theme-color" content="#0f1216">
+    <title>Cursos - V.N.F.13</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/plataforma.css">
+</head>
+<body data-root="." data-page="cursos">
+
+    <header id="topo"></header>
+
+    <main>
+        <!-- Cabeçalho da página -->
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">// plataforma de aulas</span>
+                <h1>Cursos</h1>
+                <p>Escolha o seu curso para ver materiais, atividades, calendário e avisos.</p>
+            </div>
+        </section>
+
+        <!-- Cards dos cursos (montados por js/inicio.js a partir de js/dados.js) -->
+        <section class="section" id="cursos" style="padding-top: 1.5rem;">
+            <div class="container">
+                <div id="lista-cursos" class="lista-cursos"></div>
+            </div>
+        </section>
+
+        <!-- Quadro: próximas datas + avisos -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="painel-duplo">
+                    <div class="painel bloco">
+                        <div class="titulo-bloco">
+                            <h2>Próximas datas</h2>
+                            <a href="pages/calendario.html" class="link-mais">Calendário completo →</a>
+                        </div>
+                        <ul id="proximas-datas" class="lista-eventos"></ul>
+                    </div>
+                    <div class="painel bloco">
+                        <div class="titulo-bloco">
+                            <h2>Avisos</h2>
+                        </div>
+                        <div id="avisos" class="lista-avisos"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/inicio.js"></script>
+</body>
+</html>

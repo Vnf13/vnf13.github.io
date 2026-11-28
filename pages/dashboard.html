@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard GitHub | Vinicius Nascimento</title>
+  <meta name="description" content="Dashboard do GitHub de Vinicius Nascimento: linguagens, atividade e repositórios.">
+  <meta name="theme-color" content="#0f1216">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="logo-link"><img src="../assets/icons/logo.svg" alt="">V.N.F.13</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="projetos.html">Projetos</a></li>
+        <li><a href="dashboard.html" class="active" aria-current="page">Dashboard</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li class="menu-aulas"><a href="../plataforma_professor/index.html">Plataforma de Aulas</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">// dashboard</span>
+        <h1 class="page-title">Dashboard do GitHub</h1>
+        <p>Dados ao vivo da API pública do GitHub: linguagens, atividade recente e repositórios.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+
+        <!-- Perfil -->
+        <div class="perfil-gh" id="perfil"><div class="skeleton" style="height:84px;flex:1"></div></div>
+
+        <!-- KPIs -->
+        <div class="stats">
+          <div class="stat"><div class="valor" id="k-repos">—</div><div class="rotulo">repositórios públicos</div></div>
+          <div class="stat"><div class="valor" id="k-langs">—</div><div class="rotulo">linguagens</div></div>
+          <div class="stat"><div class="valor" id="k-anos">—</div><div class="rotulo">anos no GitHub</div></div>
+          <div class="stat"><div class="valor" id="k-seguidores">—</div><div class="rotulo">seguidores</div></div>
+        </div>
+
+        <div class="dash-grid">
+
+          <!-- Linguagens -->
+          <section class="painel">
+            <h3>Linguagens</h3>
+            <p class="sub">Proporção de código (em bytes) em todos os repositórios</p>
+            <div class="langs">
+              <div class="grafico"><canvas id="grafico-langs" aria-label="Gráfico de linguagens" role="img"></canvas></div>
+              <ul class="lang-lista" id="lista-langs"><li class="carregando">Carregando…</li></ul>
+            </div>
+          </section>
+
+          <!-- Repos por ano -->
+          <section class="painel">
+            <h3>Repositórios criados por ano</h3>
+            <p class="sub">Quantos projetos novos comecei em cada ano</p>
+            <div class="grafico-barras"><canvas id="grafico-anos" aria-label="Gráfico de repositórios por ano" role="img"></canvas></div>
+          </section>
+
+          <!-- Heatmap -->
+          <section class="painel largo">
+            <h3>Atividade pública recente</h3>
+            <p class="sub" id="heatmap-sub">Commits e ações nos últimos 90 dias</p>
+            <div class="atividade">
+              <div>
+                <div class="heatmap" id="heatmap"></div>
+                <div class="heatmap-legenda">
+                  menos
+                  <i style="background:var(--surface-2)"></i><i style="background:#0b4f58"></i><i style="background:#087887"></i><i style="background:#00a3b8"></i><i style="background:#4dd9ea"></i>
+                  mais
+                </div>
+              </div>
+              <dl class="resumo" id="resumo-atividade"></dl>
+            </div>
+          </section>
+
+          <!-- Feed -->
+          <section class="painel terco">
+            <h3>Últimas ações</h3>
+            <p class="sub">Eventos públicos mais recentes</p>
+            <ul class="feed" id="feed"><li class="carregando">Carregando…</li></ul>
+          </section>
+
+          <!-- Tabela -->
+          <section class="painel dois-tercos">
+            <h3>Repositórios</h3>
+            <p class="sub">Ordenados pela última atualização</p>
+            <div class="tabela-wrap">
+              <table class="tabela">
+                <thead>
+                  <tr><th>Nome</th><th>Linguagem</th><th class="num">★</th><th class="num">Forks</th><th>Atualizado</th></tr>
+                </thead>
+                <tbody id="tabela-repos"><tr><td colspan="5" class="carregando">Carregando…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+        <p class="aviso-cache">Os dados ficam guardados no seu navegador por 30 minutos para respeitar o limite da API do GitHub (60 consultas por hora sem login).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span data-ano>2026</span> Vinicius do Nascimento Ferreira</p>
+      <nav aria-label="Links do rodapé">
+        <a href="https://github.com/Vnf13" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/vinicius-nascimento-ferreira-9407bb197" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:nascimento.13.v@gmail.com">E-mail</a>
+        <a href="../plataforma_professor/index.html">Plataforma de Aulas</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/github.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

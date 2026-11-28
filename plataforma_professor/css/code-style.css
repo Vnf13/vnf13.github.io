@@ -1,0 +1,110 @@
+/* ============================================================================
+   BLOCOS DE CÓDIGO E MANUAL (pages/manual.html e pages/exemplo-python.html)
+   Usa as variáveis de css/style.css
+   ============================================================================ */
+
+/* ===== Bloco de código com botão de copiar ===== */
+.code-block {
+    position: relative;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.code-block pre {
+    margin: 0;
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+
+/* O tema do highlight.js pinta o fundo; aqui ele acompanha o bloco */
+.code-block pre code.hljs,
+.code-block code {
+    background: transparent;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.35rem 0.85rem;
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    z-index: 5;
+}
+
+.copy-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.copy-btn.copied {
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+/* ===== Conteúdo do manual (texto corrido, listas, tabela) ===== */
+.manual p,
+.manual li {
+    color: var(--muted);
+}
+
+.manual strong {
+    color: var(--text);
+}
+
+.manual h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-top: 1.2rem;
+}
+
+.manual h4 {
+    color: var(--text);
+    margin-top: 0.5rem;
+}
+
+.manual ol,
+.manual ul {
+    padding-left: 1.5rem;
+}
+
+.manual table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.95rem;
+}
+
+.manual table th,
+.manual table td {
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    text-align: left;
+}
+
+.manual table th {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.manual .code-block {
+    margin: 0.5rem 0;
+}
+
+.manual .code-block pre {
+    padding: 1rem;
+}

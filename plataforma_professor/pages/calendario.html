@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calendário com provas, entregas e datas importantes de todos os cursos">
+    <title>Calendário - V.N.F.13</title>
+    <meta name="theme-color" content="#0f1216">
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/plataforma.css">
+</head>
+<body data-root=".." data-page="calendario">
+
+    <header id="topo"></header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">// datas</span>
+                <h1>Calendário</h1>
+                <p>Provas, entregas e datas importantes. Clique em um dia para ver os detalhes.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 1.5rem;">
+            <div class="container">
+
+                <div class="cal-controles">
+                    <div class="cal-navegacao">
+                        <button type="button" class="btn-icone" id="cal-anterior" aria-label="Mês anterior">‹</button>
+                        <h2 id="cal-titulo" aria-live="polite"></h2>
+                        <button type="button" class="btn-icone" id="cal-proximo" aria-label="Próximo mês">›</button>
+                        <button type="button" class="btn-secundario" id="cal-hoje">Hoje</button>
+                    </div>
+                    <label class="cal-filtro">
+                        Curso:
+                        <select id="cal-curso"></select>
+                    </label>
+                </div>
+
+                <div class="cal-grade" id="cal-grade"></div>
+
+                <div class="painel bloco">
+                    <h2 id="cal-dia-titulo" style="font-size:1.2rem"></h2>
+                    <ul class="lista-eventos" id="cal-dia-eventos"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="rodape"></footer>
+
+    <script src="../js/dados.js"></script>
+    <script src="../js/core.js"></script>
+    <script src="../js/calendario.js"></script>
+</body>
+</html>

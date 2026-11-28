@@ -1,0 +1,558 @@
+/* ============================================================================
+   ESTILOS DA PLATAFORMA (cursos, página do curso e calendário)
+   Usa as variáveis de css/style.css. A cor de cada curso chega pela
+   variável --cor, definida no HTML gerado a partir de js/dados.js.
+   ============================================================================ */
+
+.vazio {
+  color: var(--muted);
+  font-style: italic;
+  padding: 0.5rem 0;
+}
+
+.link-mais {
+  align-self: flex-start;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-mais:hover { text-decoration: underline; }
+
+.lista-simples { padding-left: 1.2rem; }
+
+.titulo-bloco {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.titulo-bloco h2 { font-size: 1.35rem; }
+
+/* ------------------------------ Cursos --------------------------------- */
+
+/* Grade de cards (página inicial = página de cursos) */
+.lista-cursos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.2rem;
+}
+
+.curso-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1.5rem 1.5rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+/* faixa colorida no topo com a cor do curso */
+.curso-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--cor);
+}
+.curso-card:hover { border-color: var(--cor); transform: translateY(-3px); }
+.curso-card h3 { font-size: 1.12rem; }
+.curso-card p { color: var(--muted); font-size: 0.95rem; }
+
+.curso-card-topo { display: flex; align-items: center; justify-content: space-between; }
+.curso-abrir {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: color 0.2s, transform 0.2s;
+}
+.curso-card:hover .curso-abrir { color: var(--cor); transform: translateX(3px); }
+
+.curso-sigla {
+  align-self: flex-start;
+  background: color-mix(in srgb, var(--cor) 16%, transparent);
+  color: var(--cor);
+  border: 1px solid color-mix(in srgb, var(--cor) 45%, transparent);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.curso-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.curso-contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.curso-contadores .destaque { color: var(--alerta); font-weight: 700; }
+
+/* Quadro: próximas datas + avisos */
+.painel-duplo {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.bloco {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+}
+
+/* ----------------------------- Eventos -------------------------------- */
+
+.lista-eventos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.evento {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cor);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+.evento.passado { opacity: 0.55; }
+
+.evento-data {
+  flex: 0 0 3.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+.evento-dia { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.evento-mes { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+
+.evento-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.evento-tipo, .evento-quando { font-size: 0.83rem; color: var(--muted); }
+.evento-titulo a { color: inherit; text-decoration: none; }
+.evento-titulo a:hover { color: var(--primary); }
+
+.evento-agenda {
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.evento-agenda:hover { color: var(--primary); border-color: var(--primary); }
+
+/* ------------------------------ Avisos -------------------------------- */
+
+.lista-avisos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.aviso {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cor);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+}
+.aviso h3 { font-size: 1rem; margin: 0.15rem 0 0.3rem; }
+.aviso p { color: var(--muted); }
+.aviso-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+/* --------------------------- Página do curso -------------------------- */
+
+.curso-cabecalho {
+  padding: 2.5rem 0 2rem;
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cor) 22%, transparent), transparent 60%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.curso-cabecalho .container { gap: 0.8rem; }
+.curso-cabecalho p { max-width: 70ch; color: var(--muted); }
+
+.curso-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.curso-titulo h1 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; }
+
+.voltar {
+  align-self: flex-start;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.voltar:hover { color: var(--primary); }
+
+/* Abas (ficam presas logo abaixo do menu ao rolar) */
+.abas-barra {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 10;
+  background: rgba(15, 18, 22, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.abas {
+  display: flex;
+  flex-direction: row;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.aba {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+}
+.aba:hover { color: var(--text); }
+.aba[aria-selected="true"] { color: var(--text); border-bottom-color: var(--cor); }
+.aba-contador {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 0.4em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cor) 20%, transparent);
+  color: var(--cor);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.secao-curso { padding-top: 2rem; }
+.painel-aba { display: flex; flex-direction: column; gap: 1rem; }
+.painel-aba[hidden] { display: none; }
+
+/* Módulos */
+.modulo-bloco {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.modulo-bloco summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.modulo-bloco summary::-webkit-details-marker { display: none; }
+.modulo-bloco summary::before {
+  content: "▸";
+  color: var(--cor);
+  transition: transform 0.2s ease;
+}
+.modulo-bloco[open] summary::before { transform: rotate(90deg); }
+.modulo-titulo { flex: 1; font-weight: 700; font-size: 1.08rem; color: var(--text); }
+.modulo-qtd { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.modulo-descricao { padding: 0 1.2rem 0.5rem; color: var(--muted); }
+
+.modulo-bloco.bloqueado {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  opacity: 0.7;
+}
+.modulo-bloco.bloqueado small { display: block; color: var(--muted); }
+.modulo-cadeado { font-size: 1.4rem; }
+
+.lista-materiais {
+  list-style: none;
+  padding: 0 0.6rem 0.6rem;
+}
+.material {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--border);
+}
+.lista-materiais li:first-child .material { border-top: none; }
+a.material:hover { background: var(--surface-2); }
+a.material:hover strong { color: var(--primary); }
+.material.indisponivel { opacity: 0.5; }
+
+.material-icone {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  font-size: 1.2rem;
+}
+.material-texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.material-texto small { color: var(--muted); }
+.material-tipo {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+  white-space: nowrap;
+}
+
+.selo-novo {
+  display: inline-block;
+  background: var(--ok);
+  color: #0b2a12;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 0 0.35rem;
+  vertical-align: middle;
+}
+
+/* Atividades */
+.lista-atividades {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1rem;
+}
+.atividade {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  overflow: hidden;
+}
+.atividade::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--ok);
+}
+.atividade.status-urgente::before { background: var(--alerta); }
+.atividade.status-encerrada { opacity: 0.6; }
+.atividade.status-encerrada::before { background: var(--border); }
+.atividade.status-sem-prazo::before { background: var(--cor); }
+.atividade h3 { font-size: 1.1rem; }
+.atividade p { color: var(--muted); }
+.atividade-topo { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.atividade-tipo { font-size: 0.85rem; color: var(--muted); }
+.atividade .atividade-prazo { font-weight: 700; font-size: 0.93rem; color: var(--text); }
+.atividade.status-urgente .atividade-prazo { color: var(--alerta); }
+.atividade-acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+.atividade-acoes .btn-primary,
+.atividade-acoes .btn-secundario { padding: 0.5rem 0.9rem; font-size: 0.9rem; }
+
+/* Selo de status da atividade */
+.chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 15%, transparent);
+}
+.chip-urgente { color: var(--alerta); background: color-mix(in srgb, var(--alerta) 15%, transparent); }
+.chip-encerrada { color: var(--muted); background: var(--surface-2); }
+.chip-sem-prazo { color: var(--cor); background: color-mix(in srgb, var(--cor) 15%, transparent); }
+
+.passados summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 700;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+/* ----------------------------- Calendário ----------------------------- */
+
+.cal-controles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.cal-navegacao { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.cal-navegacao h2 { min-width: 11ch; text-align: center; font-size: 1.3rem; }
+.cal-navegacao .btn-secundario { padding: 0.45rem 0.9rem; }
+
+.btn-icone {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.btn-icone:hover { border-color: var(--primary); color: var(--primary); }
+
+.cal-filtro { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
+.cal-filtro select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  max-width: 100%;
+}
+.cal-filtro select:focus { outline: none; border-color: var(--primary); }
+
+.cal-grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.cal-cabecalho {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.3rem 0;
+}
+.cal-dia {
+  min-height: 6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+}
+.cal-dia:hover { border-color: #3a424c; }
+.cal-dia.fora-do-mes { opacity: 0.35; }
+.cal-dia.hoje .cal-numero {
+  background: var(--primary);
+  color: #04262b;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+}
+.cal-dia.selecionado { border-color: var(--primary); background: var(--surface-2); }
+.cal-numero { align-self: flex-start; font-weight: 700; font-size: 0.88rem; }
+.cal-chips { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cal-chip {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  background: color-mix(in srgb, var(--cor) 22%, transparent);
+  border-left: 3px solid var(--cor);
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-mais { font-size: 0.72rem; color: var(--muted); }
+
+/* Link "voltar" nas páginas de conteúdo (manual, exemplo) */
+.trilha { padding-top: 1.5rem; }
+
+/* ---------------------------- Responsivo ------------------------------ */
+
+@media (max-width: 900px) {
+  .painel-duplo { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .evento { flex-wrap: wrap; }
+  .evento-agenda { margin-left: 4.2rem; }
+
+  /* a etiqueta do tipo desce para a linha de baixo, sem espremer o texto */
+  .material { flex-wrap: wrap; gap: 0.4rem 1rem; }
+  .material-texto { flex: 1 1 calc(100% - 3.5rem); }
+  .material-tipo { margin-left: 3.5rem; }
+
+  .cal-filtro { width: 100%; min-width: 0; }
+  .cal-filtro select { flex: 1; min-width: 0; width: 100%; }
+
+  /* No celular o calendário mostra só pontinhos coloridos; os detalhes ficam na lista abaixo */
+  .cal-dia { min-height: 3.2rem; align-items: center; padding: 0.3rem 0.1rem; }
+  .cal-numero { align-self: center; }
+  .cal-chips { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 3px; }
+  .cal-chip {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--cor);
+    font-size: 0;
+  }
+  .cal-mais { font-size: 0.65rem; }
+}
