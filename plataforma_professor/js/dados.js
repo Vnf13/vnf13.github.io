@@ -166,7 +166,12 @@ window.PLATAFORMA = {
          urlEnunciado: "https://docs.google.com/document/d/1c3y08FN-z5-Bblg83fz9XTyoZSo3jMLI/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
          urlEntrega: "mailto:vinicius.nascimento.professor@uniatenas.inf.br?subject=Entrega%20de%20Atividade",
 },],
-      eventos: [],
+      eventos: [
+         { 
+            data: "2026-12-18", hora: "19:00", titulo: "Avaliação Global", tipo: "prova", descricao: "Conteúdo dos dois ciclos." 
+         },
+      ],
+       
       avisos: [],
     },
 
