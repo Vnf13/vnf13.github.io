@@ -141,7 +141,8 @@ window.PLATAFORMA = {
               descricao: "Como montar um ambiente virtual para analise de dados com MySQL.",
               url: "https://docs.google.com/document/d/1g1I1X-w35nhdFarYGf2ke4gF89HMoZL4BEqEvVcQZPE/edit?usp=sharing",
             },
-         },
+          ],
+        },
       ],
        
       atividades: [{
