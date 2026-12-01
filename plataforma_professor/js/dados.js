@@ -129,11 +129,23 @@ window.PLATAFORMA = {
       ],
 
       atividades: [{
+         titulo: "Atividade I — Construindo DataSet de Empresas por Região",
+         tipo: "atividade",
+         descricao: "Utilizando o Google Places API vamos criar um dataset com os dados de empresas na região, com o objetivo de ser utilizado em analise de dados.",
+         urlEnunciado: "https://docs.google.com/document/d/10XhdSxt9GbMVwC2LJUwa_SICUJ5e3WvS/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
+         urlEntrega: "vinicius.nascimento.professor@uniatenas.inf.br",
+},
+                   {
+         titulo: "Atividade II — Sincronismo com Trigger",
+         tipo: "atividade",
+         descricao: "Utilizando o mesmo database da ultima aula, realizar a sincronização por procedure.",
+         urlEnunciado: "https://docs.google.com/document/d/10ZZi7i1qFEG1nahqcH32ugpI5ZXOV4nz/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
+         urlEntrega: "vinicius.nascimento.professor@uniatenas.inf.br",
+},
+                  {
          titulo: "Atividade III — Sincronismo com Procedure",
          tipo: "atividade",
          descricao: "Utilizando o mesmo database da ultima aula, realizar a sincronização por procedure.",
-         entrega: "2026-12-01",
-         hora: "23:59",
          urlEnunciado: "https://docs.google.com/document/d/1c3y08FN-z5-Bblg83fz9XTyoZSo3jMLI/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
          urlEntrega: "vinicius.nascimento.professor@uniatenas.inf.br",
 }],
