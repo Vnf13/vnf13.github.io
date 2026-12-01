@@ -126,8 +126,21 @@ window.PLATAFORMA = {
 
       modulos: [
         // { titulo: "Módulo 1 — ...", descricao: "", materiais: [ ... ] },
-      ],
-
+         {
+         tipo: "manual",
+         titulo: "Manual de instalação e configuração CodEspaces do GitHub com Phyton",
+         descricao: "Essa manual tem o objetivo de auxiliar na inicialização do ambiente virtual do GitHub codespace, e na instalação do Phyton",
+         url: "https://docs.google.com/document/d/1xkKwWRyHBmrYUecEkQhrqskJzaldd8XlgNhWVyDtTEM/edit?usp=sharing",
+         adicionado: "2026-12-01",
+     },
+      {
+         tipo: "manual",
+         titulo: "Manual de instalação e configuração do MySQL",
+         descricao: "Essa manual tem o objetivo de auxiliar na instalação do MySQL em ambiente virtual (GitHub codespace)",
+         url: "https://docs.google.com/document/d/1g1I1X-w35nhdFarYGf2ke4gF89HMoZL4BEqEvVcQZPE/edit?usp=sharing",
+         adicionado: "2026-12-01",
+     },],
+       
       atividades: [{
          titulo: "Atividade I — Construindo DataSet de Empresas por Região",
          tipo: "atividade",
