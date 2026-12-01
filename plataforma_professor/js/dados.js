@@ -128,7 +128,15 @@ window.PLATAFORMA = {
         // { titulo: "Módulo 1 — ...", descricao: "", materiais: [ ... ] },
       ],
 
-      atividades: [],
+      atividades: [{
+         titulo: "Atividade III — Sincronismo com Procedure",
+         tipo: "atividade",
+         descricao: "Utilizando o mesmo database da ultima aula, realizar a sincronização por procedure.",
+         entrega: "2026-12-01",
+         hora: "23:59",
+        urlEnunciado: "https://docs.google.com/document/d/1c3y08FN-z5-Bblg83fz9XTyoZSo3jMLI/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
+        urlEntrega: "vinicius.nascimento.professor@uniatenas.inf.br",
+}],
       eventos: [],
       avisos: [],
     },
