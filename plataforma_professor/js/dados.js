@@ -148,7 +148,7 @@ window.PLATAFORMA = {
          descricao: "Utilizando o mesmo database da ultima aula, realizar a sincronização por procedure.",
          urlEnunciado: "https://docs.google.com/document/d/1c3y08FN-z5-Bblg83fz9XTyoZSo3jMLI/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
          urlEntrega: "mailto:vinicius.nascimento.professor@uniatenas.inf.br?subject=Entrega%20de%20Atividade",
-}],
+},],
       eventos: [],
       avisos: [],
     },
