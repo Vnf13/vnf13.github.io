@@ -145,7 +145,7 @@ window.PLATAFORMA = {
          urlEnunciado: "https://docs.google.com/document/d/1kJTiIkAP6B87tt95BY3MIGErjNGU-57Ry2NZ2jJgTE4/edit?usp=sharing",
          urlEntrega: "mailto:vinicius.nascimento.professor@uniatenas.inf.br?subject=Entrega%20de%20Atividade",
 },
-      ,],
+      ],
       eventos: [],
       avisos: [],
     },
