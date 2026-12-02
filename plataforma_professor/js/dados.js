@@ -168,7 +168,7 @@ window.PLATAFORMA = {
 },],
       eventos: [
          { 
-            data: "2026-12-18", hora: "19:00", titulo: "Avaliação Global", tipo: "prova", descricao: "Conteúdo dos dois ciclos." 
+            data: "2026-12-08", hora: "19:00", titulo: "Avaliação Global", tipo: "prova", descricao: "Conteúdo dos dois ciclos." 
          },
       ],
        
