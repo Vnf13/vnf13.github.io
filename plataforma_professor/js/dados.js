@@ -129,7 +129,7 @@ window.PLATAFORMA = {
               url: "https://docs.google.com/document/d/1QlltNicaXSbg0I5C1P7Tcy5btMABKy-9L0Iaig9VaQ0/edit?usp=sharing",
             },
           ],
-      ],
+        },],
 
       atividades: [{
          titulo: "Atividade I — Simulado do ENADE teórico e pratico",
