@@ -106,10 +106,46 @@ window.PLATAFORMA = {
       local: "",
 
       modulos: [
-        // { titulo: "Módulo 1 — ...", descricao: "", materiais: [ ... ] },
+        {
+          titulo: "Ambiente Virtual para análise de Dados",
+          descricao: "Utilizando o Codespace para analise de dados com MySQL",
+          materiais: [
+            {
+              tipo: "manual",
+              titulo: "MANUAL DE INSTALAÇÃO E CONFIGURAÇÃO DO MYSQL",
+              descricao: "Como montar um ambiente virtual para analise de dados com MySQL.",
+              url: "https://docs.google.com/document/d/1g1I1X-w35nhdFarYGf2ke4gF89HMoZL4BEqEvVcQZPE/edit?usp=sharing",
+            },
+                           {
+              tipo: "slides",
+              titulo: "Slides — Propriedades AICD.",
+              descricao: "Apresentação introdutória: AICD.",
+              url: "https://docs.google.com/presentation/d/1cC-azs0_1-vvVwFQ2d_qL_lz0IgGMHAi/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
+            },
+             {
+              tipo: "manual",
+              titulo: "Propriedades AICD.",
+              descricao: "Compreendendo a importancia da segurança nas transações.",
+              url: "https://docs.google.com/document/d/1QlltNicaXSbg0I5C1P7Tcy5btMABKy-9L0Iaig9VaQ0/edit?usp=sharing",
+            },
+          ],
       ],
 
-      atividades: [],
+      atividades: [{
+         titulo: "Atividade I — Simulado do ENADE teórico e pratico",
+         tipo: "atividade",
+         descricao: "Questões praticas e teoricas baseado na dinamica das provas do ENAD.",
+         urlEnunciado: "https://docs.google.com/document/d/1PUUzyoURRzQbaLvIFy06JkFauVunXYwT/edit?usp=sharing&ouid=114420601902661850065&rtpof=true&sd=true",
+         urlEntrega: "mailto:vinicius.nascimento.professor@uniatenas.inf.br?subject=Entrega%20de%20Atividade",
+            },
+                   {
+         titulo: "Atividade II — Visões (Views) e Segurança Lógica de Dados",
+         tipo: "atividade",
+         descricao: "Questões praticas e teoricas baseado na dinamica das provas do ENAD, voltado para criação de Trigger e Views.",
+         urlEnunciado: "https://docs.google.com/document/d/1kJTiIkAP6B87tt95BY3MIGErjNGU-57Ry2NZ2jJgTE4/edit?usp=sharing",
+         urlEntrega: "mailto:vinicius.nascimento.professor@uniatenas.inf.br?subject=Entrega%20de%20Atividade",
+},
+      ,],
       eventos: [],
       avisos: [],
     },
