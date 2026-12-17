@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia técnico: Financeiro, contas correntes</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main class="folha">
+
+<header class="abertura">
+  <img class="logo" src="imagens/logo.png" alt="Success Sistemas">
+  <h1>Financeiro: contas correntes</h1>
+  <p class="sub">Como configurar, lançar e corrigir os movimentos, e o que cada parâmetro muda.</p>
+  <p class="dados">Guia técnico para quem implanta, dá suporte ou está começando a trabalhar com o Success. Amostra para avaliação, dezembro de 2026.</p>
+</header>
+
+<ol class="sumario">
+  <li><a href="#visao">Como o assunto funciona</a></li>
+  <li><a href="#ordem">Ordem de configuração</a></li>
+  <li><a href="#cadastros">Cadastros</a></li>
+  <li><a href="#movimento">Movimento Diário</a></li>
+  <li><a href="#desmembramento">Desmembramento</a></li>
+  <li><a href="#parametros">Parâmetros e seus impactos</a></li>
+  <li><a href="#relatorios">Relatórios</a></li>
+  <li><a href="#mensagens">Mensagens comuns e o que fazer</a></li>
+</ol>
+
+<p>Os pontos em que ainda há dúvida sobre o comportamento do sistema estão marcados assim: <span class="confirmar">a confirmar</span>.</p>
+
+<section id="visao">
+<h2>1. Como o assunto funciona</h2>
+<p>No Success, <strong>conta corrente é uma conta do plano de contas</strong>, como "Vendas à vista" ou "Energia elétrica". Não é a conta do banco: o banco tem cadastro próprio e entra no lançamento como informação complementar.</p>
+<p>Cada entrada ou saída de dinheiro vira uma linha no Movimento Diário, ligada a uma conta e, se a empresa usar, a um centro de custo. A conta responde <em>com o quê</em>. O centro de custo responde <em>em qual setor</em>.</p>
+
+<div class="rolagem">
+<svg class="fluxo" viewBox="0 0 720 168" role="img" aria-label="Cadastros alimentam os lançamentos, que passam pelo cálculo e chegam aos relatórios. Se o relatório mostrar uma conta errada, o desmembramento corrige os lançamentos.">
+  <defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0093DD"/></marker></defs>
+  <g fill="#28166F"><rect x="0" y="6" width="150" height="66"/><rect x="190" y="6" width="150" height="66"/><rect x="380" y="6" width="150" height="66"/><rect x="570" y="6" width="150" height="66"/></g>
+  <g fill="#fff" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g font-size="15" font-weight="600"><text x="75" y="35">Cadastros</text><text x="265" y="35">Lançamentos</text><text x="455" y="35">Cálculo</text><text x="645" y="35">Relatórios</text></g>
+    <g font-size="12"><text x="75" y="55">contas e centros</text><text x="265" y="55">manuais e automáticos</text><text x="455" y="55">atualiza os saldos</text><text x="645" y="55">balancete e caixa</text></g>
+  </g>
+  <g stroke="#0093DD" stroke-width="2.5" fill="none" marker-end="url(#s)"><path d="M152 39H186"/><path d="M342 39H376"/><path d="M532 39H566"/><path d="M645 76V126H265V78"/></g>
+  <text x="455" y="150" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#333F48">Conta errada no relatório? O desmembramento corrige os lançamentos.</text>
+</svg>
+</div>
+
+<p>Dois pontos explicam a maior parte das dúvidas de quem começa:</p>
+<ul>
+  <li><strong>O saldo não muda na hora do lançamento.</strong> Ele é atualizado pelo cálculo do Movimento Diário. Por isso, a tela do plano de contas pergunta, ao abrir, se você quer atualizar os saldos.</li>
+  <li><strong>Crédito é entrada e débito é saída.</strong> É assim nos totais do Movimento Diário, e não como na contabilidade.</li>
+</ul>
+<p>Onde fica: no módulo Financeiro, menu <span class="tela">Lançamentos &gt; Contas Correntes</span>, ou botão <span class="tela">C.Corrente</span> da barra.</p>
+</section>
+
+<section id="ordem">
+<h2>2. Ordem de configuração</h2>
+<p>Cada etapa usa o que foi definido na anterior. Seguir a ordem evita recadastrar.</p>
+<ol>
+  <li><strong>Defina os parâmetros de base:</strong> quantos níveis terá o plano de contas e se a empresa vai controlar centro de custo.</li>
+  <li><strong>Cadastre os centros de custo</strong>, se forem usados: primeiro os grupos, depois os centros.</li>
+  <li><strong>Cadastre o plano de contas</strong>, do grupo para a conta.</li>
+  <li><strong>Volte aos parâmetros</strong> e informe as contas e os centros de custo que os lançamentos automáticos vão usar.</li>
+  <li><strong>Cadastre os históricos padrão</strong> dos lançamentos que se repetem.</li>
+  <li><strong>Teste:</strong> faça um lançamento manual e uma venda, rode o cálculo e confira no balancete.</li>
+</ol>
+</section>
+
+<section id="cadastros">
+<h2>3. Cadastros</h2>
+
+<h3>Plano de Contas</h3>
+<p>O código mostra a posição da conta. Com o plano em 3 níveis, o exemplo abaixo é a conta 003, do subgrupo 01, do grupo 2:</p>
+<div class="codigo">
+  <div><b>2</b><span>Grupo<br>Despesas</span></div>
+  <div><b>.01</b><span>Subgrupo<br>Administrativas</span></div>
+  <div><b>.003</b><span>Conta<br>Energia elétrica</span></div>
+</div>
+<p>Só contas com os 6 dígitos recebem lançamento. Grupo e subgrupo existem para somar, e precisam ser cadastrados antes.</p>
+<table>
+<thead><tr><th>Campo</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Descrição</td><td>Nome da conta. Obrigatório.</td></tr>
+<tr><td>Sinal</td><td>Crédito ou Débito: o sentido normal da conta. É sugerido no lançamento manual feito sem histórico padrão. Se o lançamento usar o sinal contrário, o sistema pede confirmação ou autorização (ver o parâmetro 305).</td></tr>
+<tr><td>Conta Crédito e Conta Débito Externa, Histórico Externo</td><td>Códigos usados no sistema da contabilidade. São levados para o lançamento e para a exportação contábil.</td></tr>
+<tr><td>Exportação Contábil</td><td>Indica se os lançamentos da conta devem ser exportados para a contabilidade.</td></tr>
+<tr><td>Requer Autorização para Lançamento Manual</td><td>Com "Sim", o lançamento manual nessa conta só é gravado com autorização de acesso restrito.</td></tr>
+<tr><td>Bloqueio</td><td>A conta aparece em vermelho na lista. Grupo ou subgrupo bloqueado impede abrir ou cadastrar contas abaixo dele. Ao usar uma conta bloqueada em um lançamento, o sistema avisa "Bloqueada!!!", mas o aviso parece não impedir a gravação: <span class="confirmar">a confirmar</span>.</td></tr>
+<tr><td>Botão Rateio</td><td>Define a divisão padrão da conta entre centros de custo, em percentual. O total precisa ser 100%. Disponível só na versão Office.</td></tr>
+</tbody>
+</table>
+<p><strong>Exclusão:</strong> o sistema recusa se a conta tiver saldo, estiver em um histórico padrão, estiver em uma das contas padrão que ele verifica nos parâmetros ou, no caso de grupo, tiver contas abaixo.</p>
+
+<h3>Centro de Custo</h3>
+<p>O código tem 5 dígitos: 2 do grupo e 3 do centro, como <strong>01.002</strong>. O grupo precisa existir antes. A tela tem só dois campos para preencher:</p>
+<table>
+<thead><tr><th>Campo</th><th>Para que serve</th></tr></thead>
+<tbody>
+<tr><td>Descrição</td><td>Nome do setor, filial ou atividade. Obrigatório.</td></tr>
+<tr><td>Bloqueio</td><td>Mostra o centro em vermelho na lista e gera o aviso "Bloqueado!!!" quando ele é usado.</td></tr>
+</tbody>
+</table>
+<p><strong>Exclusão:</strong> recusada se houver lançamento ou saldo no centro, se ele for o padrão nos parâmetros ou se estiver em um histórico padrão.</p>
+
+<h3>Histórico Padrão</h3>
+<p>É um modelo de lançamento. Ao digitar o código, o sistema preenche descrição, conta, centro de custo, banco, sinal e contas contábeis. Três campos mudam o comportamento do lançamento:</p>
+<table>
+<thead><tr><th>Campo</th><th>O que muda</th></tr></thead>
+<tbody>
+<tr><td>Modificar/Deletar lançamento(s)</td><td>Com "Não", o lançamento feito com esse histórico fica protegido como se fosse automático: excluir, ou mudar valor, sinal, conta ou centro de custo, passa a exigir autorização.</td></tr>
+<tr><td>Histórico Associado</td><td>Gera um segundo lançamento, de mesmo valor, com a conta e o sinal do outro histórico. Serve para transferências: sai do caixa e entra no banco em uma só digitação. A sequência automática tem limite de 4 lançamentos.</td></tr>
+<tr><td>Exportação Contábil</td><td>Vale mais que a opção da conta: se estiver preenchida no histórico, é ela que o lançamento usa.</td></tr>
+</tbody>
+</table>
+<p>Descrição e sinal são obrigatórios. Conta, centro de custo e contas contábeis podem passar a ser, conforme o parâmetro 399.</p>
+</section>
+
+<section id="movimento">
+<h2>4. Movimento Diário</h2>
+<p>Mostra os lançamentos de um dia, com o total de entradas, saídas e saldo. A coluna <span class="tela">Lançamento</span> diz a origem:</p>
+<table>
+<thead><tr><th>Origem</th><th>Como surge</th><th>O que pode ser feito</th></tr></thead>
+<tbody>
+<tr><td>Manual</td><td>Digitado nesta tela.</td><td>Alterar e excluir, conforme a permissão do usuário.</td></tr>
+<tr><td>Auto</td><td>Gerado por venda, baixa de título, estorno e outras rotinas, ou feito com histórico protegido.</td><td>Mudar valor, sinal, conta ou centro de custo exige autorização. Excluir depende do parâmetro 266.</td></tr>
+</tbody>
+</table>
+
+<h3>Fazer um lançamento</h3>
+<ol>
+  <li>Confira a data. O sistema só grava no <strong>dia de trabalho</strong> em uso.</li>
+  <li>Clique em <span class="tela">Ok</span> para abrir o item novo. Para mudar um existente, selecione a linha e use <span class="tela">Alterar</span>.</li>
+  <li>Informe o histórico padrão ou preencha conta, descrição, valor e sinal. Esses quatro são obrigatórios.</li>
+  <li>Na aba <span class="tela">Complemento</span>, informe cliente, fornecedor ou banco, se houver.</li>
+  <li>Para dividir o valor entre centros de custo, use <span class="tela">Rateio</span> nessa mesma aba. Será gravado um lançamento para cada centro.</li>
+  <li>Confirme com <span class="tela">Ok</span>.</li>
+</ol>
+<div class="cuidado"><strong>Faltam lançamentos na tela?</strong> Cada usuário pode ver todos ou só os que ele mesmo fez. Isso é definido no cadastro do usuário, campo "Visualizar Lançamentos". Os totais do topo seguem o mesmo filtro.</div>
+</section>
+
+<section id="desmembramento">
+<h2>5. Desmembramento</h2>
+<p>Corrige a classificação de lançamentos que já existem, um a um ou vários de uma vez. É a ferramenta para separar o que foi lançado em uma conta genérica.</p>
+<table>
+<thead><tr><th>Exemplo de lançamento</th><th class="num">Valor</th><th>Conta atual</th><th>Conta nova</th></tr></thead>
+<tbody>
+<tr><td>Fatura de energia</td><td class="num">480,00</td><td>2.01.099 Despesas diversas</td><td>2.01.003 Energia elétrica</td></tr>
+<tr><td>Conserto do portão</td><td class="num">250,00</td><td>2.01.099 Despesas diversas</td><td>2.01.007 Manutenção</td></tr>
+</tbody>
+</table>
+
+<h3>Passo a passo</h3>
+<ol>
+  <li>Abra <span class="tela">Lançamentos &gt; Contas Correntes &gt; Desmembramento C.Corrente</span>.</li>
+  <li>Filtre por período e, se quiser, por cliente, fornecedor, conta ou centro de custo. Campo vazio traz todos. Confirme com <span class="tela">Ok</span>.</li>
+  <li>Marque o que vai mudar:
+    <ul>
+      <li><span class="tela">Selec.Mov.</span> altera só a linha escolhida, inclusive a descrição.</li>
+      <li><span class="tela">Sel. Todos</span> aplica a mesma conta, centro ou sinal a todas as linhas ainda não marcadas.</li>
+    </ul>
+  </li>
+  <li>Confira as colunas "Nov.", que mostram a nova classificação. O que ficar vazio continua como está.</li>
+  <li>Clique em <span class="tela">Efetivar</span> e confirme o aviso "Processo crítico".</li>
+  <li>Rode <span class="tela">Ferramentas &gt; Calculo Movimento Diário</span>. Sem isso, os saldos continuam com a classificação antiga.</li>
+</ol>
+
+<h3>O que muda e o que não muda</h3>
+<table>
+<thead><tr><th>Dado</th><th>Efeito</th></tr></thead>
+<tbody>
+<tr><td>Lançamento</td><td>Recebe a nova conta, centro de custo, sinal e descrição. Data, valor e documento não mudam.</td></tr>
+<tr><td>Baixa de título</td><td>Se o lançamento veio da baixa de um título a pagar ou a receber, a conta e o centro de custo da baixa também são atualizados.</td></tr>
+<tr><td>Saldos</td><td>Só mudam depois do cálculo.</td></tr>
+</tbody>
+</table>
+
+<div class="cuidado"><strong>Antes de efetivar.</strong> O botão <span class="tela">Estornar</span> só desfaz a marcação, enquanto nada foi efetivado. Depois, não há botão para voltar: é preciso fazer outro desmembramento com os dados antigos. A conta e o centro anteriores ficam no Log. O sinal, não: anote-o antes de trocar.</div>
+<div class="cuidado"><strong>Meses anteriores.</strong> Esta tela não exige o dia de trabalho, ao contrário do Movimento Diário. Mudar um mês já conferido altera os relatórios desse mês. Combine antes com o cliente e com a contabilidade.</div>
+</section>
+
+<section id="parametros">
+<h2>6. Parâmetros e seus impactos</h2>
+<p>Ficam no módulo Utilitários, em <span class="tela">Parâmetros Sistema</span>, nas abas Financeiro 1/3 e 2/3. O número ajuda a identificar o parâmetro no contato com o suporte.</p>
+
+<div class="parametro">
+<h3>Níveis do plano de contas</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 191</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>3</td><td>Formato 9.99.999: grupo, subgrupo e conta.</td></tr>
+<tr><td>4</td><td>Formato 99.9.9.99: grupo, dois subgrupos e conta. Permite mais grupos, com até 2 dígitos por conta.</td></tr>
+</tbody></table>
+<div class="cuidado"><strong>Defina antes de cadastrar.</strong> Os dois formatos não aceitam os mesmos tamanhos de grupo e subgrupo. Trocar depois exige rever o plano inteiro.</div>
+</div>
+
+<div class="parametro">
+<h3>Controlar Centro Custo</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 1/3</strong> Parâmetro 257</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>Sim</td><td>Centro de custo obrigatório no Movimento Diário, nos títulos, nos cheques e nas baixas. Libera os dois campos de centro de custo padrão. O cálculo passa a apontar lançamentos com centro inexistente ou com código incompleto.</td></tr>
+<tr><td>Não</td><td>O centro de custo pode ficar vazio, e o cálculo não aponta códigos inválidos.</td></tr>
+</tbody></table>
+<div class="cuidado"><strong>Ao ligar com o sistema em uso,</strong> os lançamentos antigos sem centro de custo continuam vazios e o cálculo não avisa. Eles ficam fora dos saldos por centro. Localize-os e corrija pelo desmembramento.</div>
+</div>
+
+<div class="parametro">
+<h3>C. Custo Operac.Estoque e C. Custo Operacional Serviço</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 1/3</strong> Parâmetros 20 e 21. Só abrem com o parâmetro 257 em "Sim".</p>
+<p>São os centros de custo dos lançamentos automáticos: o primeiro para vendas, o segundo para ordens de serviço. Se a empresa quer separar o resultado da loja e da oficina, por exemplo, informe centros diferentes.</p>
+</div>
+
+<div class="parametro">
+<h3>Contas Corrente</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 1/3</strong> Quadro com 16 campos</p>
+<p>Define em qual conta cai cada lançamento automático. Uma conta errada aqui classifica errado todas as operações daquele tipo.</p>
+<table><thead><tr><th>Grupo</th><th>Campos (número do parâmetro)</th></tr></thead><tbody>
+<tr><td>Recebimento na venda</td><td>Vda a Vista (15)*, Cheque a Vista (61)*, Cheque Predatado (171), Cartão Credito (62)*, Cartão Débito (172), Vda a Prazo (18)*, Vale Crédito (173), Ticket (176), Outras Vendas (177)</td></tr>
+<tr><td>Cobrança e baixa</td><td>Custodia Título (88)*, Custodia Cheque (89)*, Consolidação (247), Baixa Cheque (122), Depósito Cheque (242)</td></tr>
+<tr><td>Custos</td><td>Tarifa/Custas Banco (143), Txa operação (457)</td></tr>
+</tbody></table>
+<p>* Preenchimento obrigatório. Todas precisam ser contas de 6 dígitos. Ticket e Outras Vendas podem aparecer como Devolução Simplificada e Pix, conforme outros parâmetros.</p>
+<div class="cuidado"><strong>A troca vale dali em diante.</strong> Os lançamentos já feitos ficam na conta antiga. Para levá-los à nova, use o desmembramento.</div>
+</div>
+
+<div class="parametro">
+<h3>Solic.autorização lanç.mov.diário conta em contrapartida</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 305</p>
+<p>Vale quando o lançamento manual usa o sinal contrário ao da conta, como uma entrada em conta de despesa.</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>Sim</td><td>Só grava com autorização de acesso restrito.</td></tr>
+<tr><td>Não</td><td>O sistema pergunta se deseja continuar, e o próprio usuário decide.</td></tr>
+</tbody></table>
+</div>
+
+<div class="parametro">
+<h3>Nível segurança dados financeiro</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 266</p>
+<p>Efeito na exclusão de lançamentos automáticos do Movimento Diário:</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>Alto</td><td>A exclusão é bloqueada, mesmo para quem tem autorização.</td></tr>
+<tr><td>Médio ou Baixo</td><td>A exclusão é permitida com autorização de acesso restrito.</td></tr>
+</tbody></table>
+<div class="cuidado"><strong>O parâmetro vai além desta tela.</strong> Ele também muda regras de títulos e baixas, em que Médio e Baixo são diferentes. Esse efeito entra no guia de contas a pagar e a receber.</div>
+</div>
+
+<div class="parametro">
+<h3>Validar conta para exportação contábil</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 399</p>
+<p>Define o que é obrigatório ao gravar um histórico padrão. A mesma regra vale na exportação contábil: o que estiver incompleto não é exportado e aparece na lista de erros.</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>1</td><td>Exige a conta corrente.</td></tr>
+<tr><td>2</td><td>Exige o centro de custo.</td></tr>
+<tr><td>3</td><td>Exige as duas contas contábeis externas.</td></tr>
+<tr><td>4</td><td>Exige todos os itens acima.</td></tr>
+<tr><td>5</td><td>Não exige nenhum.</td></tr>
+</tbody></table>
+</div>
+
+<div class="parametro">
+<h3>Gerar recibo de baixa de títulos e cheques</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 216</p>
+<table><thead><tr><th>Opção</th><th>O que muda</th></tr></thead><tbody>
+<tr><td>Sim</td><td>Oferece a impressão do recibo na baixa de títulos a receber e também ao gravar um lançamento no Movimento Diário.</td></tr>
+<tr><td>Não</td><td>Não pergunta. No Movimento Diário, o recibo continua disponível no botão <span class="tela">Imprimir</span>.</td></tr>
+</tbody></table>
+</div>
+
+<div class="parametro">
+<h3>Eliminar movimento diário contas correntes após</h3>
+<p class="onde"><strong class="aba">Aba Financeiro 2/3</strong> Parâmetro 93. De 0 a 60 meses.</p>
+<p>Define por quantos meses o movimento fica guardado. A limpeza acontece na virada mensal. Com 0, essa limpeza fica desligada. Abaixo de 12, o sistema mostra um alerta na tela de parâmetros.</p>
+<div class="cuidado"><strong>Combine com a contabilidade antes de reduzir.</strong> Os detalhes eliminados deixam de aparecer nos relatórios. Como o saldo anterior é preservado após a limpeza: <span class="confirmar">a confirmar</span>.</div>
+</div>
+</section>
+
+<section id="relatorios">
+<h2>7. Relatórios</h2>
+<table>
+<thead><tr><th>Pergunta</th><th>Relatório</th></tr></thead>
+<tbody>
+<tr><td>Quanto entrou e saiu em cada conta no mês?</td><td>Balancete C.C. Mensal. O modo sintético traz os totais; o analítico detalha os lançamentos.</td></tr>
+<tr><td>Como cada conta evoluiu no ano?</td><td>Balancete C.C. Anual</td></tr>
+<tr><td>Quanto cada setor gastou ou recebeu?</td><td>Centro Custo Mensal e Centro Custo Anual</td></tr>
+<tr><td>O que passou pelo caixa no período?</td><td>Movimento D.C.C. (Esp.Caixa), na ordem de lançamento ou de conta</td></tr>
+</tbody>
+</table>
+<p>Antes de imprimir, estes relatórios recalculam só um mês. Por isso, rode o cálculo do Movimento Diário antes de tirar um relatório anual ou depois de mexer em meses anteriores. No Movimento D.C.C., filtrar só os lançamentos internos deixa o saldo anterior incorreto, e o próprio sistema avisa.</p>
+</section>
+
+<section id="mensagens">
+<h2>8. Mensagens comuns e o que fazer</h2>
+<table>
+<thead><tr><th>Mensagem ou situação</th><th>Causa</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td>O saldo da conta não bate com os lançamentos</td><td>O cálculo não foi feito depois dos lançamentos.</td><td>Rodar o cálculo do Movimento Diário, de preferência no servidor.</td></tr>
+<tr><td>"Para continuar altere o dia de trabalho…"</td><td>A data do movimento é diferente do dia em uso.</td><td>Mudar o dia de trabalho ou lançar na data atual.</td></tr>
+<tr><td>"Este codigo (…) contém … digito(s)…"</td><td>O tamanho do código não existe no formato de 3 ou 4 níveis.</td><td>Conferir o parâmetro 191 e corrigir o código.</td></tr>
+<tr><td>"Grupo/SubGrupo … inexistente."</td><td>A conta foi digitada antes do grupo ou do subgrupo.</td><td>Cadastrar primeiro o nível de cima.</td></tr>
+<tr><td>"Impossível deletar, conta com saldo."</td><td>A conta tem saldo no mês ou em períodos anteriores.</td><td>Mover os lançamentos pelo desmembramento, recalcular e tentar de novo, ou bloquear a conta.</td></tr>
+<tr><td>"Impossível deletar, devido acesso/segurança alta."</td><td>Lançamento automático com o parâmetro 266 em Alto, ou autorização não concedida.</td><td>Estornar pela rotina que gerou o lançamento, como a venda ou a baixa.</td></tr>
+</tbody>
+</table>
+</section>
+
+<footer class="fim">
+<p>Conteúdo levantado no código da versão de desenvolvimento em 17/12/2026, ainda sem conferência nas telas. Os nomes de telas e campos podem variar conforme a versão e a configuração da empresa. Os exemplos são fictícios.</p>
+</footer>
+</main>
+</body>
+</html>
