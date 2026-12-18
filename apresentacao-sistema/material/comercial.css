@@ -1,0 +1,92 @@
+/* Complemento do estilo.css para o documento comercial (clientes). Mesmas cores e letras; mais imagem e menos texto. */
+body{font-size:11pt}
+.comercial .folha{padding:0 0 14mm;overflow:hidden}
+.comercial section{padding:0 16mm}
+.comercial h2{font-size:21pt;margin:10mm 0 5pt}
+.comercial h3{margin:7mm 0 0}
+.comercial p{max-width:70ch}
+
+/* capa */
+.capa{background:var(--marinho);color:#fff;padding:14mm 16mm 0;position:relative;overflow:hidden}
+.capa::after{content:"";position:absolute;right:-60mm;top:-50mm;width:150mm;height:150mm;border-radius:50%;
+  border:16mm solid rgba(0,147,221,.18);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(20deg)}
+.capa .logo{width:54mm;position:relative;z-index:1}
+.capa .chamada{font-size:10.5pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9fd8f5;margin:9mm 0 3pt}
+.capa h1{color:#fff;font-size:30pt;line-height:1.12;margin:0 0 8pt;max-width:19ch}
+.capa .sub{font-size:13.5pt;line-height:1.45;max-width:52ch;color:#e6e3f3;margin:0 0 7mm}
+.capa .vitrine{margin:0;position:relative;z-index:1}
+.capa .vitrine img{display:block;width:100%;height:auto;border-radius:6px 6px 0 0;box-shadow:0 -2px 18px rgba(0,0,0,.35)}
+
+/* problemas */
+.dores{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin:5mm 0 0}
+.dores div{background:var(--fundo);border-top:4px solid var(--azul);padding:9pt 11pt 11pt;break-inside:avoid}
+.dores strong{display:block;color:var(--marinho);font-size:12pt;line-height:1.3;margin-bottom:4pt}
+.dores span{font-size:10pt}
+
+/* como resolve */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;counter-reset:passo;margin:5mm 0 0;padding:0;list-style:none}
+.passos li{background:var(--marinho);color:#fff;padding:10pt 11pt 12pt;margin:0;position:relative;break-inside:avoid;max-width:none}
+.passos li::before{counter-increment:passo;content:counter(passo);display:block;font-size:22pt;font-weight:700;color:var(--azul);line-height:1}
+.passos b{display:block;font-size:13pt;margin:3pt 0}
+.passos span{font-size:9.8pt;color:#e6e3f3}
+
+/* telas comentadas */
+.captura{margin:3mm auto 2mm;break-inside:avoid;max-width:158mm}
+.captura .quadro{position:relative;border:1px solid var(--linha);box-shadow:0 2px 10px rgba(40,22,111,.12)}
+.captura img{display:block;width:100%;height:auto}
+.marca{position:absolute;width:6mm;height:6mm;margin:-3mm 0 0 -3mm;border-radius:50%;background:var(--azul);color:#fff;
+  font:700 9pt/6mm "Segoe UI",Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+.notas{list-style:none;padding:0;margin:4mm 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;counter-reset:nota}
+.notas li{margin:0;font-size:10pt;padding-left:9mm;position:relative;max-width:none}
+.notas li::before{counter-increment:nota;content:counter(nota);position:absolute;left:0;top:0;width:6.5mm;height:6.5mm;border-radius:50%;
+  background:var(--azul);color:#fff;font:700 9.5pt/6.5mm "Segoe UI",Arial,sans-serif;text-align:center}
+.notas b{color:var(--marinho);display:block}
+.legenda{font-size:9pt;color:#5A6872;margin:2mm 0 0}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0 0}
+.dupla figure{margin:0;break-inside:avoid}
+.dupla img{display:block;width:100%;height:auto;border:1px solid var(--linha)}
+.dupla figcaption{font-size:10pt;margin-top:3pt}
+.dupla figcaption b{color:var(--marinho)}
+
+/* recursos */
+.recursos{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm;margin:5mm 0 0}
+.recursos div{border-left:4px solid var(--azul);padding:2pt 0 2pt 10pt;break-inside:avoid}
+.recursos b{display:block;color:var(--marinho);font-size:11.5pt;margin-bottom:2pt}
+.recursos span{font-size:10pt}
+
+/* integração */
+.integra{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6mm;margin:4mm 0 0}
+.integra ul{list-style:none;padding:0;margin:0;display:grid;gap:3mm}
+.integra li{background:var(--fundo);padding:7pt 10pt;margin:0;font-size:10pt;max-width:none}
+.integra li b{color:var(--marinho)}
+.integra .centro{width:34mm;height:34mm;border-radius:50%;background:var(--marinho);color:#fff;display:grid;place-items:center;
+  font-weight:700;font-size:13pt;box-shadow:0 0 0 3mm rgba(0,147,221,.25)}
+
+/* atendimento e contato */
+.atende{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:5mm 0 3mm}
+.atende div{background:var(--fundo);padding:9pt 10pt;font-size:10pt;break-inside:avoid}
+.atende b{display:block;color:var(--marinho);font-size:11.5pt;margin-bottom:2pt}
+.contato{background:var(--marinho);color:#fff;margin:6mm 16mm 0;padding:7mm 10mm;display:grid;grid-template-columns:1fr auto;gap:8mm;align-items:center;break-inside:avoid}
+.contato h2{color:#fff;margin:0 0 4pt;font-size:20pt}
+.contato p{margin:0 0 4pt;color:#e6e3f3}
+.contato a{color:#fff;font-weight:600}
+.contato .canais{font-size:12pt;line-height:1.7}
+.contato .confirmar{color:#ffcf8a}
+.video{display:inline-block;margin-top:6pt;background:var(--azul);color:#fff !important;text-decoration:none;padding:6pt 12pt;border-radius:4px;font-weight:600}
+.rodape{padding:4mm 16mm 0;font-size:9pt;color:#5A6872}
+
+@media (max-width:700px){
+  .comercial section{padding:0 16px}.capa{padding:22px 16px 0}.capa h1{font-size:24pt}
+  .dores,.passos,.notas,.recursos,.atende,.dupla{grid-template-columns:1fr}
+  .integra{grid-template-columns:1fr;justify-items:center}.contato{grid-template-columns:1fr;margin:24px 16px 0}
+}
+@media print{
+  .comercial .folha{padding:0}
+  .capa{margin:0}
+  .quebra{break-before:page}
+  .video{display:none}
+}
+@page{size:A4;margin:14mm 0 12mm;
+  @bottom-left{content:"Success Sistemas | Financeiro: plano de contas";font:8.5pt "Segoe UI",Arial,sans-serif;color:#5A6872;padding-left:16mm}
+  @bottom-right{content:counter(page) " de " counter(pages);font:8.5pt "Segoe UI",Arial,sans-serif;color:#5A6872;padding-right:16mm}}
+@page :first{margin:0;@bottom-left{content:none}@bottom-right{content:none}}

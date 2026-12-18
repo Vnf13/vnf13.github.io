@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<video id="v" src="financeiro-plano-de-contas.mp4" muted style="width:1000px;display:block"></video>
+<div id="i" style="color:#fff;font:20px sans-serif;padding:6px"></div>
+<script>
+const v=document.getElementById('v'), t=+new URLSearchParams(location.search).get('t');
+v.addEventListener('loadedmetadata',()=>{ v.currentTime=t; });
+v.addEventListener('seeked',()=>{ document.getElementById('i').textContent='duração '+v.duration.toFixed(1)+' s | t='+t+' | '+v.videoWidth+'x'+v.videoHeight; });
+</script></body></html>

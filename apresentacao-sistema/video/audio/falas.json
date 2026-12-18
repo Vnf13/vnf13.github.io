@@ -1,0 +1,50 @@
+[
+ {
+  "id": "01-abertura",
+  "voz": "Você sabe de onde vem e para onde vai cada real da sua empresa? Conheça o plano de contas do Financeiro Sákcess."
+ },
+ {
+  "id": "02-problema",
+  "voz": "No dia a dia, o dinheiro entra e sai sem uma classificação clara. As despesas vão parar em diversos, e no fim do mês fica difícil saber o que deu resultado e o que pesou no caixa."
+ },
+ {
+  "id": "03-plano",
+  "voz": "No Sákcess, tudo começa pelo plano de contas. Ele organiza receitas e despesas em grupos, subgrupos e contas, do jeito que a sua empresa trabalha. E mostra os valores de cada conta, mês a mês, na mesma tela."
+ },
+ {
+  "id": "04-ficha",
+  "voz": "Cada conta tem a sua ficha. Nela você define se a conta é de entrada ou de saída, se os lançamentos vão para a contabilidade, e se o lançamento manual precisa de autorização."
+ },
+ {
+  "id": "05-centro",
+  "voz": "Se a empresa tem mais de um setor, como loja, escritório e oficina, o centro de custo mostra quanto cada um recebeu e quanto gastou."
+ },
+ {
+  "id": "06-automatico",
+  "voz": "As vendas e as baixas de títulos geram os lançamentos sozinhas, na conta definida na implantação. Assim, o caixa do dia se monta enquanto a empresa trabalha, com entradas, saídas e saldo sempre à vista."
+ },
+ {
+  "id": "07-manual",
+  "voz": "Para uma despesa avulsa, como a conta de energia, o lançamento é rápido: conta, centro de custo, descrição e valor. Com o histórico padrão, os lançamentos que se repetem ficam ainda mais rápidos."
+ },
+ {
+  "id": "08-desmembramento",
+  "voz": "Lançou na conta errada? O desmembramento reclassifica lançamentos que já foram feitos, um a um ou vários de uma vez. Depois do cálculo, os relatórios passam a mostrar a classificação correta."
+ },
+ {
+  "id": "09-relatorios",
+  "voz": "Com tudo classificado, os relatórios respondem às perguntas do dono: quanto entrou e saiu em cada conta no mês, como cada conta evoluiu no ano, quanto cada setor gastou, e o que passou pelo caixa."
+ },
+ {
+  "id": "10-integracao",
+  "voz": "E o Financeiro conversa com o resto do Sákcess: vendas, contas a pagar e a receber, bancos, e a exportação para a contabilidade."
+ },
+ {
+  "id": "11-atendimento",
+  "voz": "A Sákcess Sistemas cuida da migração dos dados, da implantação e do treinamento, com suporte presencial, por telefone e pela internet."
+ },
+ {
+  "id": "12-fechamento",
+  "voz": "Quer ver o plano de contas funcionando na sua empresa? Fale com a Sákcess Sistemas e agende uma demonstração."
+ }
+]
